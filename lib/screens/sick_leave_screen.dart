@@ -119,8 +119,11 @@ class _SickLeaveScreenState extends State<SickLeaveScreen> {
                   for (final row in _rows) ...[
                     Card(
                       child: ListTile(
+                        leading: const Icon(Icons.description_outlined),
                         title: Text(row.patient.fullName),
-                        subtitle: Text(row.certificateNumber),
+                        subtitle: Text(
+                          '${row.certificateNumber} · ${certificateSlashDate(row.validFrom)} – ${certificateSlashDate(row.validTo)} (${row.dayCount}d)',
+                        ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => _open(row),
                       ),
@@ -396,125 +399,494 @@ class _IssuePageState extends State<_IssuePage> {
   }
 }
 
-class _CertificatePage extends StatelessWidget {
+class _CertificatePage extends StatefulWidget {
   const _CertificatePage({required this.certificate});
 
   final SickLeaveCertificate certificate;
+
+  @override
+  State<_CertificatePage> createState() => _CertificatePageState();
+}
+
+class _CertificatePageState extends State<_CertificatePage> {
+  final _captureKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: Text(certificate.certificateNumber),
+        title: Text(widget.certificate.certificateNumber),
         actions: [
           IconButton(
             tooltip: l10n.downloadCertificate,
-            onPressed: () => downloadCertificate(certificate),
-            icon: const Icon(Icons.download_outlined),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _CertificateSheet(certificate: certificate),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: () => downloadCertificate(certificate),
-            icon: const Icon(Icons.download_outlined),
-            label: Text(l10n.downloadCertificate),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CertificateSheet extends StatelessWidget {
-  const _CertificateSheet({required this.certificate});
-
-  final SickLeaveCertificate certificate;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.appTitle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall,
+            onPressed: () => downloadCertificate(
+              widget.certificate,
+              captureKey: _captureKey,
             ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.sickCertTitle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(
-                decoration: TextDecoration.underline,
-                fontWeight: FontWeight.w700,
+            icon: const Icon(Icons.download_outlined),
+          ),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              SickLeaveCertificateSheet(
+                certificate: widget.certificate,
+                captureKey: _captureKey,
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${l10n.referenceNumber} ${certificate.certificateNumber}',
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            Text(l10n.toWhom),
-            const SizedBox(height: 16),
-            _Field(label: l10n.certifyDoctor, value: certificate.doctor.fullName),
-            _Field(label: l10n.herebyCertify, value: certificate.patient.fullName),
-            _Field(label: l10n.patientAddress, value: certificate.patientAddress),
-            _Field(label: l10n.unfitFor, value: certificate.unfitFor),
-            _Field(
-              label: l10n.sickFrom,
-              value: certificateDate(certificate.validFrom),
-            ),
-            _Field(
-              label: l10n.sickUntil,
-              value: certificateDate(certificate.validTo),
-            ),
-            _Field(label: l10n.numberOfDays, value: '${certificate.dayCount}'),
-            _Field(label: l10n.sickness, value: certificate.summary),
-            const SizedBox(height: 12),
-            _Field(
-              label: l10n.dateOfIssue,
-              value: certificateDate(certificate.issuedOn),
-            ),
-            _Field(label: l10n.doctorSignature, value: certificate.signature),
-            _Field(label: l10n.licenceNumber, value: certificate.doctor.licenseNumber),
-          ],
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => downloadCertificate(
+                  widget.certificate,
+                  captureKey: _captureKey,
+                ),
+                icon: const Icon(Icons.download_outlined),
+                label: Text(l10n.downloadCertificate),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Field extends StatelessWidget {
-  const _Field({required this.label, required this.value});
+/// Paper-styled Hong Kong bilingual Certificate of Sickness preview.
+class SickLeaveCertificateSheet extends StatelessWidget {
+  const SickLeaveCertificateSheet({
+    super.key,
+    required this.certificate,
+    this.captureKey,
+  });
 
-  final String label;
-  final String value;
+  final SickLeaveCertificate certificate;
+  final GlobalKey? captureKey;
 
   @override
   Widget build(BuildContext context) {
-    final shown = value.trim().isEmpty ? '-' : value.trim();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Text.rich(
-        TextSpan(
+    const ink = Color(0xFF14181F);
+    const muted = Color(0xFF4B5563);
+    const stampBlue = Color(0xFF1D4ED8);
+
+    final doctorTitle = certificateDoctorTitle(certificate.doctor.fullName);
+    final patientName = certificate.patient.fullName.trim().isEmpty
+        ? '-'
+        : certificate.patient.fullName.trim();
+    final summary = certificate.summary.trim().isEmpty
+        ? '-'
+        : certificate.summary.trim();
+    final unfitFor = certificate.unfitFor.trim().isEmpty
+        ? 'work'
+        : certificate.unfitFor.trim();
+    final unfitZh = certificateUnfitChinese(unfitFor);
+    final address = certificate.patientAddress.trim();
+    final fromSlash = certificateSlashDate(certificate.validFrom);
+    final toSlash = certificateSlashDate(certificate.validTo);
+    final issuedDisplay = certificateDisplayDate(certificate.issuedOn);
+    final signature = certificate.signature.trim().isEmpty
+        ? doctorTitle
+        : certificate.signature.trim();
+    final licence = certificate.doctor.licenseNumber.trim().isEmpty
+        ? '-'
+        : certificate.doctor.licenseNumber.trim();
+
+    return Material(
+      color: Colors.white,
+      elevation: 2,
+      shadowColor: Colors.black26,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: Color(0xFFD1D5DB)),
+      ),
+      child: RepaintBoundary(
+        key: captureKey,
+        child: ColoredBox(
+          color: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(28, 28, 28, 24),
+            child: DefaultTextStyle(
+          style: const TextStyle(
+            color: ink,
+            fontSize: 14,
+            height: 1.5,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Centered Hong Kong clinic letterhead.
+              const Text(
+                'Digital Platform for Telemedicine',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: ink,
+                ),
+              ),
+              const Text(
+                '遠距醫療數碼平台',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: ink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                doctorTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: ink,
+                ),
+              ),
+              const SizedBox(height: 2),
+              const Text(
+                'Hong Kong Baptist University, Kowloon Tong, Hong Kong\n香港九龍塘香港浸會大學',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: muted, height: 1.35),
+              ),
+              const SizedBox(height: 14),
+
+              // Double letterhead divider rule.
+              Container(height: 1.8, color: ink),
+              const SizedBox(height: 2.5),
+              Container(height: 0.7, color: muted),
+              const SizedBox(height: 18),
+
+              // Title.
+              const Text(
+                'Certificate of Sickness',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.3,
+                  color: ink,
+                ),
+              ),
+              const Text(
+                '病假證明書',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: muted,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // Reference number & HK issue date.
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Text(
+                      'Ref No.: ${certificate.certificateNumber}',
+                      style: const TextStyle(fontSize: 12, color: muted),
+                    ),
+                  ),
+                  Text(
+                    issuedDisplay,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: ink,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
+              // Salutation.
+              const Text(
+                'To Whom It May Concern',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  fontStyle: FontStyle.italic,
+                  color: ink,
+                ),
+              ),
+              const Text(
+                '敬啟者：',
+                style: TextStyle(fontSize: 13, color: muted),
+              ),
+              const SizedBox(height: 16),
+
+              // Bilingual patient & diagnosis block.
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: 'This is to certify that  '),
+                    TextSpan(
+                      text: patientName,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: '  is suffering from'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: '茲證明  '),
+                    TextSpan(
+                      text: patientName,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: '  因患上'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.only(left: 28),
+                child: Text(
+                  summary,
+                  key: const Key('certificateDiagnosis'),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    fontStyle: FontStyle.italic,
+                    color: ink,
+                  ),
+                ),
+              ),
+              if (address.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  'Patient Address / 病人地址：$address',
+                  style: const TextStyle(fontSize: 12.5, color: muted),
+                ),
+              ],
+              const SizedBox(height: 18),
+
+              // Bilingual unfit-for and recommended days.
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: 'is unfit for '),
+                    TextSpan(
+                      text: unfitFor,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' and is recommended '),
+                    TextSpan(
+                      text: '${certificate.dayCount} day(s)',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' sick leave'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: '故不宜$unfitZh及需要病假休息 '),
+                    TextSpan(
+                      text: '${certificate.dayCount}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' 天'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+
+              // Bilingual inclusive dates (HK DD/MM/YYYY).
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: 'from '),
+                    TextSpan(
+                      text: fromSlash,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' to '),
+                    TextSpan(
+                      text: toSlash,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' inclusive.'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: '由 '),
+                    TextSpan(
+                      text: fromSlash,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' 至 '),
+                    TextSpan(
+                      text: toSlash,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: ' 止（包括首尾兩天）。'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 28),
+
+              // Signature & circular blue clinic stamp block.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 240, maxWidth: 320),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          signature,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            fontStyle: FontStyle.italic,
+                            color: ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Container(height: 1, width: 240, color: ink),
+                        const SizedBox(height: 6),
+                        Text(
+                          doctorTitle,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: ink,
+                          ),
+                        ),
+                        Text(
+                          'Licence No. / 註冊編號：$licence',
+                          style: const TextStyle(fontSize: 12, color: muted),
+                        ),
+                        Text(
+                          'Date of Issue / 簽發日期：$issuedDisplay',
+                          style: const TextStyle(fontSize: 12, color: muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Transform.rotate(
+                    angle: -0.12,
+                    child: _ClinicStamp(
+                      color: stampBlue,
+                      certificateNumber: certificate.certificateNumber,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              const Divider(color: Color(0xFFE5E7EB), height: 1),
+              const SizedBox(height: 8),
+              const Text(
+                'Electronic Medical Certificate (Read-Only) · 電子病假證明書（唯讀）',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 11, color: muted),
+              ),
+            ],
+          ),
+        ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ClinicStamp extends StatelessWidget {
+  const _ClinicStamp({
+    required this.color,
+    required this.certificateNumber,
+  });
+
+  final Color color;
+  final String certificateNumber;
+
+  @override
+  Widget build(BuildContext context) {
+    final stampInk = color.withValues(alpha: 0.85);
+    return Container(
+      key: const Key('certificateStamp'),
+      width: 112,
+      height: 112,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: stampInk, width: 2),
+      ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: stampInk, width: 0.9),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            TextSpan(
-              text: '$label ',
-              style: const TextStyle(fontWeight: FontWeight.w700),
+            Text(
+              'HKBU TELEMEDICINE',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 7,
+                fontWeight: FontWeight.w700,
+                color: stampInk,
+                height: 1.1,
+              ),
             ),
-            TextSpan(text: shown),
+            const SizedBox(height: 4),
+            Container(height: 0.8, width: 66, color: stampInk),
+            const SizedBox(height: 3),
+            Text(
+              '遠距醫療驗證',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 9.5,
+                fontWeight: FontWeight.w700,
+                color: stampInk,
+                height: 1.2,
+              ),
+            ),
+            Text(
+              'READ-ONLY',
+              style: TextStyle(
+                fontSize: 7,
+                fontWeight: FontWeight.w600,
+                color: stampInk,
+                height: 1.1,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Container(height: 0.8, width: 66, color: stampInk),
+            const SizedBox(height: 3),
+            Text(
+              certificateNumber,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 7,
+                fontWeight: FontWeight.w700,
+                color: stampInk,
+                height: 1.1,
+              ),
+            ),
           ],
         ),
       ),
