@@ -178,6 +178,14 @@ String localizeMessage(AppLocalizations l10n, String message) {
       return l10n.msgCannotOpenMeeting;
     case 'The meeting request failed.':
       return l10n.msgMeetingFailed;
+    case 'The doctor has not let you in yet.':
+      return l10n.msgNotLetIn;
+    case 'This meeting has ended.':
+      return l10n.meetingEnded;
+    case 'Allow the camera and microphone, then open the meeting again.':
+      return l10n.cameraBlocked;
+    case 'This browser could not open the camera. You can still see and hear the other person.':
+      return l10n.cameraBusy;
     case 'You cannot open this certificate.':
       return l10n.msgCannotOpenCertificate;
     case 'That certificate was not found.':
@@ -186,6 +194,26 @@ String localizeMessage(AppLocalizations l10n, String message) {
       return l10n.msgSickLeaveFailed;
     case 'The sick leave list could not be read.':
       return l10n.msgSickLeaveUnread;
+    case 'The AI assistant is not configured.':
+      return l10n.msgChatbotNotConfigured;
+    case 'The AI assistant is busy. Try again shortly.':
+      return l10n.msgChatbotBusy;
+    case 'The AI assistant could not reply right now.':
+      return l10n.msgChatbotFailed;
+    case 'The AI assistant returned an empty reply.':
+      return l10n.msgChatbotEmpty;
+    case 'The AI assistant credentials were rejected.':
+      return l10n.msgChatbotRejected;
+    case 'Enter a question.':
+      return l10n.msgEnterQuestionPrompt;
+    case 'Only an admin can access this page.':
+      return l10n.msgAdminOnly;
+    case 'Sick leave certificates are read-only.':
+      return l10n.msgAdminReadOnlyCert;
+    case 'You cannot remove your own admin role.':
+      return l10n.msgAdminCannotDemoteSelf;
+    case 'You cannot delete your own account.':
+      return l10n.msgAdminCannotDeleteSelf;
     default:
       return message;
   }

@@ -49,6 +49,10 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>This meeting uses the camera so the other person can see you.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This meeting uses the microphone so the other person can hear you.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

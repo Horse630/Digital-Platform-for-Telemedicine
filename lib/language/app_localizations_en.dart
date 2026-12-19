@@ -259,8 +259,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meetingsRoleHint => 'Meetings are for a doctor and a patient.';
 
   @override
-  String get videoNotSent =>
-      'The live picture between the two devices is not sent yet.';
+  String get videoNotSent => 'Waiting for the other person\'s camera.';
+
+  @override
+  String get meetingChat => 'Chat';
+
+  @override
+  String get meetingChatHint => 'Write a message';
+
+  @override
+  String get sendChat => 'Send';
+
+  @override
+  String get noMeetingChat => 'No messages in this meeting yet.';
+
+  @override
+  String get muteMic => 'Mute microphone';
+
+  @override
+  String get unmuteMic => 'Turn microphone on';
+
+  @override
+  String get turnCameraOff => 'Turn camera off';
+
+  @override
+  String get turnCameraOn => 'Turn camera on';
+
+  @override
+  String get cameraBlocked =>
+      'Allow the camera and microphone, then open the meeting again.';
+
+  @override
+  String get cameraBusy =>
+      'This browser could not open the camera. You can still see and hear the other person.';
+
+  @override
+  String get msgNotLetIn => 'The doctor has not let you in yet.';
 
   @override
   String get selectMeeting => 'Open meeting';
@@ -831,7 +865,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideMeetings =>
-      'A hosted meeting appears for the patient at once. The patient can enter from 10 minutes before the booked time.';
+      'A hosted meeting appears for the patient at once. The patient can enter from 10 minutes before the booked time. After the doctor lets them in, the camera, microphone, and chat are in the room.';
 
   @override
   String get guideDelivery =>
@@ -1166,4 +1200,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgCannotChange => 'You cannot change this appointment.';
+
+  @override
+  String get chatbotHint =>
+      'Powered by HKBU GenAI (DeepSeek Flash). General guidance only, not a medical diagnosis. Call 999 in an emergency.';
+
+  @override
+  String get chatbotInputHint => 'Ask about the app or general health...';
+
+  @override
+  String get chatbotThinking => 'Thinking...';
+
+  @override
+  String get chatbotEmpty =>
+      'Ask the HKBU AI assistant a question, or tap a topic below.';
+
+  @override
+  String get chatbotClear => 'Clear chat';
+
+  @override
+  String get chatbotPromptAppointments =>
+      'How do I book or cancel an appointment?';
+
+  @override
+  String get chatbotPromptMeetings =>
+      'How do video meetings and the waiting room work?';
+
+  @override
+  String get chatbotPromptDelivery => 'How does medication delivery work?';
+
+  @override
+  String get msgChatbotNotConfigured => 'The AI assistant is not configured.';
+
+  @override
+  String get msgChatbotBusy => 'The AI assistant is busy. Try again shortly.';
+
+  @override
+  String get msgChatbotFailed => 'The AI assistant could not reply right now.';
+
+  @override
+  String get msgChatbotEmpty => 'The AI assistant returned an empty reply.';
+
+  @override
+  String get msgChatbotRejected =>
+      'The AI assistant credentials were rejected.';
+
+  @override
+  String get msgEnterQuestionPrompt => 'Enter a question.';
+
+  @override
+  String get adminPanel => 'Admin panel';
+
+  @override
+  String get adminPanelSubtitle =>
+      'Inspect and edit appointments, users, orders, and records';
+
+  @override
+  String get adminCollections => 'Collections';
+
+  @override
+  String get adminSearchHint => 'Search records...';
+
+  @override
+  String get adminAllStatuses => 'All';
+
+  @override
+  String get adminNoRecords => 'No matching records.';
+
+  @override
+  String get adminReadOnly => 'Read-only';
+
+  @override
+  String get adminReadOnlyNote =>
+      'Sick leave certificates are read-only and cannot be modified or deleted.';
+
+  @override
+  String get adminSaveChanges => 'Save changes';
+
+  @override
+  String get adminSaved => 'Record updated.';
+
+  @override
+  String get adminDeleteRecord => 'Delete record';
+
+  @override
+  String get adminConfirmDelete =>
+      'Delete this record permanently? This cannot be undone.';
+
+  @override
+  String get adminDeleted => 'Record deleted.';
+
+  @override
+  String get adminResetPasswordHint =>
+      'Leave blank to keep the current password';
+
+  @override
+  String get adminRecordId => 'Record ID';
+
+  @override
+  String get adminCreatedAt => 'Created';
+
+  @override
+  String get adminCollectionAppointments => 'Appointments';
+
+  @override
+  String get adminCollectionUsers => 'Users';
+
+  @override
+  String get adminCollectionConsultations => 'Consultations';
+
+  @override
+  String get adminCollectionDeliveries => 'Deliveries';
+
+  @override
+  String get adminCollectionPayments => 'Payments';
+
+  @override
+  String get adminCollectionDiscussions => 'Discussions';
+
+  @override
+  String get adminCollectionComments => 'Discussion replies';
+
+  @override
+  String get adminCollectionSickLeave => 'Sick leave certificates';
+
+  @override
+  String get adminCollectionHealth => 'Health readings';
+
+  @override
+  String get adminCollectionChatbot => 'AI chatbot messages';
+
+  @override
+  String get msgAdminOnly => 'Only an admin can access this page.';
+
+  @override
+  String get msgAdminReadOnlyCert => 'Sick leave certificates are read-only.';
+
+  @override
+  String get msgAdminCannotDemoteSelf =>
+      'You cannot remove your own admin role.';
+
+  @override
+  String get msgAdminCannotDeleteSelf => 'You cannot delete your own account.';
 }

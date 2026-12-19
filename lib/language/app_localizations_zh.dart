@@ -255,7 +255,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meetingsRoleHint => '會議供醫生和病人使用。';
 
   @override
-  String get videoNotSent => '雙方的即時畫面尚未傳送。';
+  String get videoNotSent => '正在等候對方的鏡頭。';
+
+  @override
+  String get meetingChat => '聊天';
+
+  @override
+  String get meetingChatHint => '輸入訊息';
+
+  @override
+  String get sendChat => '送出';
+
+  @override
+  String get noMeetingChat => '這場會議還沒有訊息。';
+
+  @override
+  String get muteMic => '關閉麥克風';
+
+  @override
+  String get unmuteMic => '開啟麥克風';
+
+  @override
+  String get turnCameraOff => '關閉鏡頭';
+
+  @override
+  String get turnCameraOn => '開啟鏡頭';
+
+  @override
+  String get cameraBlocked => '請允許使用鏡頭和麥克風，然後重新開啟會議。';
+
+  @override
+  String get cameraBusy => '這個瀏覽器開不到鏡頭。你仍然可以看見和聽到對方。';
+
+  @override
+  String get msgNotLetIn => '醫生尚未讓你進入。';
 
   @override
   String get selectMeeting => '可加入的會議';
@@ -805,7 +838,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guideAppointments => '打開預約，選擇空檔，寫下原因，然後確認。按下確認後才會儲存。';
 
   @override
-  String get guideMeetings => '醫生開始會議後，病人會立即看到該會議。病人要到預約時間前 10 分鐘才可以進入。';
+  String get guideMeetings =>
+      '醫生開始會議後，病人會立即看到該會議。病人要到預約時間前 10 分鐘才可以進入。醫生讓病人進入後，會議裡可以使用鏡頭、麥克風和聊天。';
 
   @override
   String get guideDelivery => '藥物由香港浸會大學送出。醫生會把訂單更新為準備中、運送中或已送達。';
@@ -1127,6 +1161,139 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgCannotChange => '你不能更改這項預約。';
+
+  @override
+  String get chatbotHint =>
+      '由浸大 GenAI（DeepSeek Flash）驅動。僅供一般指引，不能替代醫生診斷；遇緊急情況請致電 999。';
+
+  @override
+  String get chatbotInputHint => '輸入有關應用程式或一般健康的問題...';
+
+  @override
+  String get chatbotThinking => '思考中...';
+
+  @override
+  String get chatbotEmpty => '向浸大人工智能助手提問，或點選下方常見問題。';
+
+  @override
+  String get chatbotClear => '清除對話';
+
+  @override
+  String get chatbotPromptAppointments => '怎樣預約或取消門診？';
+
+  @override
+  String get chatbotPromptMeetings => '視像會診和候診室怎樣運作？';
+
+  @override
+  String get chatbotPromptDelivery => '藥物配送怎樣運作？';
+
+  @override
+  String get msgChatbotNotConfigured => '人工智能助手尚未設定。';
+
+  @override
+  String get msgChatbotBusy => '人工智能助手目前繁忙，請稍後再試。';
+
+  @override
+  String get msgChatbotFailed => '人工智能助手暫時無法回覆。';
+
+  @override
+  String get msgChatbotEmpty => '人工智能助手沒有回傳內容。';
+
+  @override
+  String get msgChatbotRejected => '人工智能助手的憑證被拒絕。';
+
+  @override
+  String get msgEnterQuestionPrompt => '請輸入問題。';
+
+  @override
+  String get adminPanel => '管理員控制台';
+
+  @override
+  String get adminPanelSubtitle => '檢視及修改預約、帳號、藥物訂單與系統紀錄';
+
+  @override
+  String get adminCollections => '資料表';
+
+  @override
+  String get adminSearchHint => '搜尋紀錄...';
+
+  @override
+  String get adminAllStatuses => '全部';
+
+  @override
+  String get adminNoRecords => '找不到符合的紀錄。';
+
+  @override
+  String get adminReadOnly => '唯讀';
+
+  @override
+  String get adminReadOnlyNote => '電子病假紙為唯讀紀錄，不可修改或刪除。';
+
+  @override
+  String get adminSaveChanges => '儲存變更';
+
+  @override
+  String get adminSaved => '紀錄已更新。';
+
+  @override
+  String get adminDeleteRecord => '刪除紀錄';
+
+  @override
+  String get adminConfirmDelete => '確定要永久刪除此紀錄嗎？此操作無法復原。';
+
+  @override
+  String get adminDeleted => '紀錄已刪除。';
+
+  @override
+  String get adminResetPasswordHint => '留空則維持目前密碼不變';
+
+  @override
+  String get adminRecordId => '紀錄編號';
+
+  @override
+  String get adminCreatedAt => '建立時間';
+
+  @override
+  String get adminCollectionAppointments => '預約紀錄';
+
+  @override
+  String get adminCollectionUsers => '使用者帳號';
+
+  @override
+  String get adminCollectionConsultations => '視像會診';
+
+  @override
+  String get adminCollectionDeliveries => '藥物配送';
+
+  @override
+  String get adminCollectionPayments => '付款紀錄';
+
+  @override
+  String get adminCollectionDiscussions => '討論區提問';
+
+  @override
+  String get adminCollectionComments => '討論區回覆';
+
+  @override
+  String get adminCollectionSickLeave => '電子病假紙';
+
+  @override
+  String get adminCollectionHealth => '健康讀數';
+
+  @override
+  String get adminCollectionChatbot => 'AI 助手對話';
+
+  @override
+  String get msgAdminOnly => '只有管理員可以存取此頁面。';
+
+  @override
+  String get msgAdminReadOnlyCert => '電子病假紙為唯讀，不能修改或刪除。';
+
+  @override
+  String get msgAdminCannotDemoteSelf => '你不能移除自己的管理員角色。';
+
+  @override
+  String get msgAdminCannotDeleteSelf => '你不能刪除自己的帳號。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1379,7 +1546,40 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get meetingsRoleHint => '会议供医生和患者使用。';
 
   @override
-  String get videoNotSent => '双方的实时画面尚未传送。';
+  String get videoNotSent => '正在等候对方的镜头。';
+
+  @override
+  String get meetingChat => '聊天';
+
+  @override
+  String get meetingChatHint => '输入消息';
+
+  @override
+  String get sendChat => '发送';
+
+  @override
+  String get noMeetingChat => '这场会议还没有消息。';
+
+  @override
+  String get muteMic => '关闭麦克风';
+
+  @override
+  String get unmuteMic => '开启麦克风';
+
+  @override
+  String get turnCameraOff => '关闭摄像头';
+
+  @override
+  String get turnCameraOn => '开启摄像头';
+
+  @override
+  String get cameraBlocked => '请允许使用摄像头和麦克风，然后重新打开会议。';
+
+  @override
+  String get cameraBusy => '这个浏览器开不了摄像头。你仍然可以看见和听到对方。';
+
+  @override
+  String get msgNotLetIn => '医生尚未让你进入。';
 
   @override
   String get selectMeeting => '可加入的会议';
@@ -1929,7 +2129,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get guideAppointments => '打开预约，选择空档，写下原因，然后确认。按下确认后才会储存。';
 
   @override
-  String get guideMeetings => '医生开始会议后，病人会立即看到该会议。病人要到预约时间前 10 分钟才可以进入。';
+  String get guideMeetings =>
+      '医生开始会议后，病人会立即看到该会议。病人要到预约时间前 10 分钟才可以进入。医生让病人进入后，会议里可以使用摄像头、麦克风和聊天。';
 
   @override
   String get guideDelivery => '药物由香港浸会大学送出。医生会把订单更新为准备中、运送中或已送达。';
@@ -2251,6 +2452,139 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get msgCannotChange => '你不能更改这项预约。';
+
+  @override
+  String get chatbotHint =>
+      '由浸大 GenAI（DeepSeek Flash）驱动。仅供一般指引，不能替代医生诊断；遇紧急情况请致电 999。';
+
+  @override
+  String get chatbotInputHint => '输入有关应用程序或一般健康的问题...';
+
+  @override
+  String get chatbotThinking => '思考中...';
+
+  @override
+  String get chatbotEmpty => '向浸大人工智能助手提问，或点选下方常见问题。';
+
+  @override
+  String get chatbotClear => '清除对话';
+
+  @override
+  String get chatbotPromptAppointments => '怎样预约或取消门诊？';
+
+  @override
+  String get chatbotPromptMeetings => '视频问诊和候诊室怎样运作？';
+
+  @override
+  String get chatbotPromptDelivery => '药物配送怎样运作？';
+
+  @override
+  String get msgChatbotNotConfigured => '人工智能助手尚未配置。';
+
+  @override
+  String get msgChatbotBusy => '人工智能助手目前繁忙，请稍后再试。';
+
+  @override
+  String get msgChatbotFailed => '人工智能助手暂时无法回复。';
+
+  @override
+  String get msgChatbotEmpty => '人工智能助手没有返回内容。';
+
+  @override
+  String get msgChatbotRejected => '人工智能助手的凭证被拒绝。';
+
+  @override
+  String get msgEnterQuestionPrompt => '请输入问题。';
+
+  @override
+  String get adminPanel => '管理员控制台';
+
+  @override
+  String get adminPanelSubtitle => '查看及修改预约、账号、药物订单与系统记录';
+
+  @override
+  String get adminCollections => '数据表';
+
+  @override
+  String get adminSearchHint => '搜索记录...';
+
+  @override
+  String get adminAllStatuses => '全部';
+
+  @override
+  String get adminNoRecords => '找不到符合的记录。';
+
+  @override
+  String get adminReadOnly => '只读';
+
+  @override
+  String get adminReadOnlyNote => '电子病假单为只读记录，不可修改或删除。';
+
+  @override
+  String get adminSaveChanges => '保存更改';
+
+  @override
+  String get adminSaved => '记录已更新。';
+
+  @override
+  String get adminDeleteRecord => '删除记录';
+
+  @override
+  String get adminConfirmDelete => '确定要永久删除此记录吗？此操作无法撤销。';
+
+  @override
+  String get adminDeleted => '记录已删除。';
+
+  @override
+  String get adminResetPasswordHint => '留空则保持当前密码不变';
+
+  @override
+  String get adminRecordId => '记录编号';
+
+  @override
+  String get adminCreatedAt => '创建时间';
+
+  @override
+  String get adminCollectionAppointments => '预约记录';
+
+  @override
+  String get adminCollectionUsers => '用户账号';
+
+  @override
+  String get adminCollectionConsultations => '视频问诊';
+
+  @override
+  String get adminCollectionDeliveries => '药物配送';
+
+  @override
+  String get adminCollectionPayments => '付款记录';
+
+  @override
+  String get adminCollectionDiscussions => '讨论区提问';
+
+  @override
+  String get adminCollectionComments => '讨论区回复';
+
+  @override
+  String get adminCollectionSickLeave => '电子病假单';
+
+  @override
+  String get adminCollectionHealth => '健康读数';
+
+  @override
+  String get adminCollectionChatbot => 'AI 助手对话';
+
+  @override
+  String get msgAdminOnly => '只有管理员可以访问此页面。';
+
+  @override
+  String get msgAdminReadOnlyCert => '电子病假单为只读，不能修改或删除。';
+
+  @override
+  String get msgAdminCannotDemoteSelf => '你不能移除自己的管理员角色。';
+
+  @override
+  String get msgAdminCannotDeleteSelf => '你不能删除自己的账号。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2503,7 +2837,40 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get meetingsRoleHint => '會議供醫生和病人使用。';
 
   @override
-  String get videoNotSent => '雙方的即時畫面尚未傳送。';
+  String get videoNotSent => '正在等候對方的鏡頭。';
+
+  @override
+  String get meetingChat => '聊天';
+
+  @override
+  String get meetingChatHint => '輸入訊息';
+
+  @override
+  String get sendChat => '送出';
+
+  @override
+  String get noMeetingChat => '這場會議還沒有訊息。';
+
+  @override
+  String get muteMic => '關閉麥克風';
+
+  @override
+  String get unmuteMic => '開啟麥克風';
+
+  @override
+  String get turnCameraOff => '關閉鏡頭';
+
+  @override
+  String get turnCameraOn => '開啟鏡頭';
+
+  @override
+  String get cameraBlocked => '請允許使用鏡頭和麥克風，然後重新開啟會議。';
+
+  @override
+  String get cameraBusy => '這個瀏覽器開不到鏡頭。你仍然可以看見和聽到對方。';
+
+  @override
+  String get msgNotLetIn => '醫生尚未讓你進入。';
 
   @override
   String get selectMeeting => '可加入的會議';
@@ -3053,7 +3420,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get guideAppointments => '打開預約，選擇空檔，寫下原因，然後確認。按下確認後才會儲存。';
 
   @override
-  String get guideMeetings => '醫生開始會議後，病人會立即看到該會議。病人要到預約時間前 10 分鐘才可以進入。';
+  String get guideMeetings =>
+      '醫生開始會議後，病人會立即看到該會議。病人要到預約時間前 10 分鐘才可以進入。醫生讓病人進入後，會議裡可以使用鏡頭、麥克風和聊天。';
 
   @override
   String get guideDelivery => '藥物由香港浸會大學送出。醫生會把訂單更新為準備中、運送中或已送達。';
@@ -3375,4 +3743,137 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get msgCannotChange => '你不能更改這項預約。';
+
+  @override
+  String get chatbotHint =>
+      '由浸大 GenAI（DeepSeek Flash）驅動。僅供一般指引，不能替代醫生診斷；遇緊急情況請致電 999。';
+
+  @override
+  String get chatbotInputHint => '輸入有關應用程式或一般健康的問題...';
+
+  @override
+  String get chatbotThinking => '思考中...';
+
+  @override
+  String get chatbotEmpty => '向浸大人工智能助手提問，或點選下方常見問題。';
+
+  @override
+  String get chatbotClear => '清除對話';
+
+  @override
+  String get chatbotPromptAppointments => '怎樣預約或取消門診？';
+
+  @override
+  String get chatbotPromptMeetings => '視像會診和候診室怎樣運作？';
+
+  @override
+  String get chatbotPromptDelivery => '藥物配送怎樣運作？';
+
+  @override
+  String get msgChatbotNotConfigured => '人工智能助手尚未設定。';
+
+  @override
+  String get msgChatbotBusy => '人工智能助手目前繁忙，請稍後再試。';
+
+  @override
+  String get msgChatbotFailed => '人工智能助手暫時無法回覆。';
+
+  @override
+  String get msgChatbotEmpty => '人工智能助手沒有回傳內容。';
+
+  @override
+  String get msgChatbotRejected => '人工智能助手的憑證被拒絕。';
+
+  @override
+  String get msgEnterQuestionPrompt => '請輸入問題。';
+
+  @override
+  String get adminPanel => '管理員控制台';
+
+  @override
+  String get adminPanelSubtitle => '檢視及修改預約、帳號、藥物訂單與系統紀錄';
+
+  @override
+  String get adminCollections => '資料表';
+
+  @override
+  String get adminSearchHint => '搜尋紀錄...';
+
+  @override
+  String get adminAllStatuses => '全部';
+
+  @override
+  String get adminNoRecords => '找不到符合的紀錄。';
+
+  @override
+  String get adminReadOnly => '唯讀';
+
+  @override
+  String get adminReadOnlyNote => '電子病假紙為唯讀紀錄，不可修改或刪除。';
+
+  @override
+  String get adminSaveChanges => '儲存變更';
+
+  @override
+  String get adminSaved => '紀錄已更新。';
+
+  @override
+  String get adminDeleteRecord => '刪除紀錄';
+
+  @override
+  String get adminConfirmDelete => '確定要永久刪除此紀錄嗎？此操作無法復原。';
+
+  @override
+  String get adminDeleted => '紀錄已刪除。';
+
+  @override
+  String get adminResetPasswordHint => '留空則維持目前密碼不變';
+
+  @override
+  String get adminRecordId => '紀錄編號';
+
+  @override
+  String get adminCreatedAt => '建立時間';
+
+  @override
+  String get adminCollectionAppointments => '預約紀錄';
+
+  @override
+  String get adminCollectionUsers => '使用者帳號';
+
+  @override
+  String get adminCollectionConsultations => '視像會診';
+
+  @override
+  String get adminCollectionDeliveries => '藥物配送';
+
+  @override
+  String get adminCollectionPayments => '付款紀錄';
+
+  @override
+  String get adminCollectionDiscussions => '討論區提問';
+
+  @override
+  String get adminCollectionComments => '討論區回覆';
+
+  @override
+  String get adminCollectionSickLeave => '電子病假紙';
+
+  @override
+  String get adminCollectionHealth => '健康讀數';
+
+  @override
+  String get adminCollectionChatbot => 'AI 助手對話';
+
+  @override
+  String get msgAdminOnly => '只有管理員可以存取此頁面。';
+
+  @override
+  String get msgAdminReadOnlyCert => '電子病假紙為唯讀，不能修改或刪除。';
+
+  @override
+  String get msgAdminCannotDemoteSelf => '你不能移除自己的管理員角色。';
+
+  @override
+  String get msgAdminCannotDeleteSelf => '你不能刪除自己的帳號。';
 }

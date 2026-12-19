@@ -8,6 +8,7 @@ import '../services/auth_service.dart';
 import '../services/discussion_api.dart';
 import '../theme/theme_settings.dart';
 import '../widgets/content_frame.dart';
+import 'admin_screen.dart';
 import 'delivery_map_screen.dart';
 import 'discussions_screen.dart';
 import 'guide_screen.dart';
@@ -134,7 +135,12 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     if (module.opensGuide) {
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const GuideScreen()),
+        MaterialPageRoute<void>(
+          builder: (_) => GuideScreen(
+            authService: widget.authService,
+            user: widget.user,
+          ),
+        ),
       );
       return;
     }
@@ -250,6 +256,43 @@ class _HomeScreenState extends State<HomeScreen> {
               style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: scheme.onSurfaceVariant),
             ),
+            if (widget.user.role == 'admin') ...[
+              const SizedBox(height: 16),
+              Card(
+                color: scheme.primaryContainer,
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  key: const Key('adminPanelButton'),
+                  leading: Icon(
+                    Icons.admin_panel_settings_outlined,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                  title: Text(
+                    l10n.adminPanel,
+                    style: TextStyle(
+                      color: scheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: Text(
+                    l10n.adminPanelSubtitle,
+                    style: TextStyle(color: scheme.onPrimaryContainer),
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AdminScreen(
+                        authService: widget.authService,
+                        user: widget.user,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             if (easy) ...[
               _NextAppointmentCard(

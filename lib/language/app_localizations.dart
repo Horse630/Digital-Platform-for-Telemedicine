@@ -577,8 +577,74 @@ abstract class AppLocalizations {
   /// No description provided for @videoNotSent.
   ///
   /// In en, this message translates to:
-  /// **'The live picture between the two devices is not sent yet.'**
+  /// **'Waiting for the other person\'s camera.'**
   String get videoNotSent;
+
+  /// No description provided for @meetingChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get meetingChat;
+
+  /// No description provided for @meetingChatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get meetingChatHint;
+
+  /// No description provided for @sendChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendChat;
+
+  /// No description provided for @noMeetingChat.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages in this meeting yet.'**
+  String get noMeetingChat;
+
+  /// No description provided for @muteMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute microphone'**
+  String get muteMic;
+
+  /// No description provided for @unmuteMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn microphone on'**
+  String get unmuteMic;
+
+  /// No description provided for @turnCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn camera off'**
+  String get turnCameraOff;
+
+  /// No description provided for @turnCameraOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn camera on'**
+  String get turnCameraOn;
+
+  /// No description provided for @cameraBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera and microphone, then open the meeting again.'**
+  String get cameraBlocked;
+
+  /// No description provided for @cameraBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser could not open the camera. You can still see and hear the other person.'**
+  String get cameraBusy;
+
+  /// No description provided for @msgNotLetIn.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor has not let you in yet.'**
+  String get msgNotLetIn;
 
   /// No description provided for @selectMeeting.
   ///
@@ -1669,7 +1735,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideMeetings.
   ///
   /// In en, this message translates to:
-  /// **'A hosted meeting appears for the patient at once. The patient can enter from 10 minutes before the booked time.'**
+  /// **'A hosted meeting appears for the patient at once. The patient can enter from 10 minutes before the booked time. After the doctor lets them in, the camera, microphone, and chat are in the room.'**
   String get guideMeetings;
 
   /// No description provided for @guideDelivery.
@@ -2307,6 +2373,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You cannot change this appointment.'**
   String get msgCannotChange;
+
+  /// No description provided for @chatbotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by HKBU GenAI (DeepSeek Flash). General guidance only, not a medical diagnosis. Call 999 in an emergency.'**
+  String get chatbotHint;
+
+  /// No description provided for @chatbotInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the app or general health...'**
+  String get chatbotInputHint;
+
+  /// No description provided for @chatbotThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get chatbotThinking;
+
+  /// No description provided for @chatbotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the HKBU AI assistant a question, or tap a topic below.'**
+  String get chatbotEmpty;
+
+  /// No description provided for @chatbotClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatbotClear;
+
+  /// No description provided for @chatbotPromptAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book or cancel an appointment?'**
+  String get chatbotPromptAppointments;
+
+  /// No description provided for @chatbotPromptMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'How do video meetings and the waiting room work?'**
+  String get chatbotPromptMeetings;
+
+  /// No description provided for @chatbotPromptDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'How does medication delivery work?'**
+  String get chatbotPromptDelivery;
+
+  /// No description provided for @msgChatbotNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant is not configured.'**
+  String get msgChatbotNotConfigured;
+
+  /// No description provided for @msgChatbotBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant is busy. Try again shortly.'**
+  String get msgChatbotBusy;
+
+  /// No description provided for @msgChatbotFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant could not reply right now.'**
+  String get msgChatbotFailed;
+
+  /// No description provided for @msgChatbotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant returned an empty reply.'**
+  String get msgChatbotEmpty;
+
+  /// No description provided for @msgChatbotRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant credentials were rejected.'**
+  String get msgChatbotRejected;
+
+  /// No description provided for @msgEnterQuestionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a question.'**
+  String get msgEnterQuestionPrompt;
+
+  /// No description provided for @adminPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin panel'**
+  String get adminPanel;
+
+  /// No description provided for @adminPanelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect and edit appointments, users, orders, and records'**
+  String get adminPanelSubtitle;
+
+  /// No description provided for @adminCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get adminCollections;
+
+  /// No description provided for @adminSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search records...'**
+  String get adminSearchHint;
+
+  /// No description provided for @adminAllStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminAllStatuses;
+
+  /// No description provided for @adminNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching records.'**
+  String get adminNoRecords;
+
+  /// No description provided for @adminReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only'**
+  String get adminReadOnly;
+
+  /// No description provided for @adminReadOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave certificates are read-only and cannot be modified or deleted.'**
+  String get adminReadOnlyNote;
+
+  /// No description provided for @adminSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get adminSaveChanges;
+
+  /// No description provided for @adminSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated.'**
+  String get adminSaved;
+
+  /// No description provided for @adminDeleteRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete record'**
+  String get adminDeleteRecord;
+
+  /// No description provided for @adminConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this record permanently? This cannot be undone.'**
+  String get adminConfirmDelete;
+
+  /// No description provided for @adminDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted.'**
+  String get adminDeleted;
+
+  /// No description provided for @adminResetPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank to keep the current password'**
+  String get adminResetPasswordHint;
+
+  /// No description provided for @adminRecordId.
+  ///
+  /// In en, this message translates to:
+  /// **'Record ID'**
+  String get adminRecordId;
+
+  /// No description provided for @adminCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get adminCreatedAt;
+
+  /// No description provided for @adminCollectionAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get adminCollectionAppointments;
+
+  /// No description provided for @adminCollectionUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminCollectionUsers;
+
+  /// No description provided for @adminCollectionConsultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations'**
+  String get adminCollectionConsultations;
+
+  /// No description provided for @adminCollectionDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get adminCollectionDeliveries;
+
+  /// No description provided for @adminCollectionPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get adminCollectionPayments;
+
+  /// No description provided for @adminCollectionDiscussions.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussions'**
+  String get adminCollectionDiscussions;
+
+  /// No description provided for @adminCollectionComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion replies'**
+  String get adminCollectionComments;
+
+  /// No description provided for @adminCollectionSickLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave certificates'**
+  String get adminCollectionSickLeave;
+
+  /// No description provided for @adminCollectionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health readings'**
+  String get adminCollectionHealth;
+
+  /// No description provided for @adminCollectionChatbot.
+  ///
+  /// In en, this message translates to:
+  /// **'AI chatbot messages'**
+  String get adminCollectionChatbot;
+
+  /// No description provided for @msgAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an admin can access this page.'**
+  String get msgAdminOnly;
+
+  /// No description provided for @msgAdminReadOnlyCert.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave certificates are read-only.'**
+  String get msgAdminReadOnlyCert;
+
+  /// No description provided for @msgAdminCannotDemoteSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot remove your own admin role.'**
+  String get msgAdminCannotDemoteSelf;
+
+  /// No description provided for @msgAdminCannotDeleteSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot delete your own account.'**
+  String get msgAdminCannotDeleteSelf;
 }
 
 class _AppLocalizationsDelegate

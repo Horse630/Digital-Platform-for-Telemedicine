@@ -17,6 +17,7 @@ class MeetingRecord {
     required this.waiting,
     required this.admitted,
     required this.canEnter,
+    this.callGeneration = 0,
   });
 
   final String appointmentId;
@@ -28,6 +29,7 @@ class MeetingRecord {
   final bool waiting;
   final bool admitted;
   final bool canEnter;
+  final int callGeneration;
 
   bool get isOpen => status == 'live';
 
@@ -53,6 +55,87 @@ class MeetingRecord {
       canEnter: json['canEnter'] is bool
           ? json['canEnter'] as bool
           : !parsed.isAfter(DateTime.now().add(const Duration(minutes: 10))),
+      callGeneration: json['callGeneration'] is num ? (json['callGeneration'] as num).toInt() : 0,
+    );
+  }
+}
+
+class MeetingCandidate {
+  const MeetingCandidate({
+    required this.role,
+    required this.candidate,
+    required this.sdpMid,
+    required this.sdpMLineIndex,
+  });
+
+  final String role;
+  final String candidate;
+  final String sdpMid;
+  final int sdpMLineIndex;
+}
+
+class MeetingSignal {
+  const MeetingSignal({
+    required this.generation,
+    required this.offer,
+    required this.answer,
+    required this.candidates,
+  });
+
+  final int generation;
+  final String offer;
+  final String answer;
+  final List<MeetingCandidate> candidates;
+
+  factory MeetingSignal.fromJson(Map<String, dynamic> json) {
+    final rows = json['candidates'];
+    return MeetingSignal(
+      generation: json['generation'] is num ? (json['generation'] as num).toInt() : 0,
+      offer: json['offer'] is String ? json['offer'] as String : '',
+      answer: json['answer'] is String ? json['answer'] as String : '',
+      candidates: [
+        for (final row in rows is List ? rows : const [])
+          if (row is Map<String, dynamic> && row['candidate'] is String && row['role'] is String)
+            MeetingCandidate(
+              role: row['role'] as String,
+              candidate: row['candidate'] as String,
+              sdpMid: row['sdpMid'] is String ? row['sdpMid'] as String : '',
+              sdpMLineIndex: row['sdpMLineIndex'] is num ? (row['sdpMLineIndex'] as num).toInt() : 0,
+            ),
+      ],
+    );
+  }
+}
+
+class MeetingChatLine {
+  const MeetingChatLine({
+    required this.id,
+    required this.senderName,
+    required this.mine,
+    required this.text,
+    required this.sentAt,
+  });
+
+  final String id;
+  final String senderName;
+  final bool mine;
+  final String text;
+  final DateTime sentAt;
+
+  factory MeetingChatLine.fromJson(Map<String, dynamic> json) {
+    final id = json['id'];
+    final text = json['text'];
+    final sentAt = json['sentAt'];
+    final parsed = sentAt is String ? DateTime.tryParse(sentAt) : null;
+    if (id is! String || text is! String || parsed == null) {
+      throw const MeetingException('The meeting request failed.');
+    }
+    return MeetingChatLine(
+      id: id,
+      senderName: json['senderName'] is String ? json['senderName'] as String : '',
+      mine: json['mine'] == true,
+      text: text,
+      sentAt: parsed.toLocal(),
     );
   }
 }
@@ -120,6 +203,46 @@ class MeetingApi {
   Future<MeetingRecord> read(String appointmentId) async {
     final decoded = await _send('GET', '/api/meetings/$appointmentId');
     return MeetingRecord.fromJson(decoded);
+  }
+
+  Future<MeetingSignal> readSignal(String appointmentId) async {
+    final decoded = await _send('GET', '/api/meetings/$appointmentId/signal');
+    return MeetingSignal.fromJson(decoded);
+  }
+
+  Future<void> sendSignal(
+    String appointmentId, {
+    required String kind,
+    required int generation,
+    String sdp = '',
+    String candidate = '',
+    String sdpMid = '',
+    int sdpMLineIndex = 0,
+  }) async {
+    await _send('POST', '/api/meetings/$appointmentId/signal', body: {
+      'kind': kind,
+      'generation': generation,
+      'sdp': sdp,
+      'candidate': candidate,
+      'sdpMid': sdpMid,
+      'sdpMLineIndex': sdpMLineIndex,
+    });
+  }
+
+  Future<List<MeetingChatLine>> messages(String appointmentId) async {
+    final decoded = await _send('GET', '/api/meetings/$appointmentId/messages');
+    final rows = decoded['messages'];
+    if (rows is! List) {
+      throw const MeetingException('The meeting request failed.');
+    }
+    return [
+      for (final row in rows)
+        if (row is Map<String, dynamic>) MeetingChatLine.fromJson(row),
+    ];
+  }
+
+  Future<void> sendMessage(String appointmentId, String text) async {
+    await _send('POST', '/api/meetings/$appointmentId/messages', body: {'text': text});
   }
 
   Future<MeetingList> _list(String path) async {

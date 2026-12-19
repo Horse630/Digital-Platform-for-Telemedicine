@@ -180,7 +180,7 @@ async function seedClinicalRecords(doctor, patient) {
   await upsertBySeedKey(ChatbotMessage, 'demo-chat-assistant', {
     user: patient._id,
     speaker: 'assistant',
-    text: 'This is a demo reply. A real assistant is not connected yet.',
+    text: 'This is the HKBU telemedicine AI assistant. Ask me about appointments, video meetings, sick leave certificates, or medication delivery.',
   });
 
   const discussion = await upsertBySeedKey(Discussion, 'demo-discussion', {
