@@ -136,13 +136,17 @@ class _MainShellState extends State<MainShell> {
     final selectedTab = tabs.indexOf(current);
     final l10n = context.l10n;
     // Off-screen tabs stay built, so a later list can keep its scroll position.
+    // Inactive tabs disable selection so drag-select and Ctrl+A stay on the visible tab.
     final pages = _TabMotion(
       index: _index,
       child: IndexedStack(
         index: _index,
         alignment: Alignment.topCenter,
         children: [
-          for (final destination in AppDestination.values) _pageFor(destination),
+          for (final destination in AppDestination.values)
+            destination.index == _index
+                ? _pageFor(destination)
+                : SelectionContainer.disabled(child: _pageFor(destination)),
         ],
       ),
     );

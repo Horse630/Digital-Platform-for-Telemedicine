@@ -631,8 +631,9 @@ void _showDoctorProfile(
     context: context,
     builder: (dialogContext) {
       final text = dialogContext.l10n;
-      return AlertDialog(
-        title: Text(text.doctorProfile),
+      return SelectionArea(
+        child: AlertDialog(
+          title: Text(text.doctorProfile),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -680,6 +681,7 @@ void _showDoctorProfile(
             child: Text(text.close),
           ),
         ],
+      ),
       );
     },
   );
@@ -695,8 +697,9 @@ void _showPatientProfile(
     builder: (dialogContext) {
       final text = dialogContext.l10n;
       final description = appointment.patientDescription.trim();
-      return AlertDialog(
-        title: Text(text.patientProfile),
+      return SelectionArea(
+        child: AlertDialog(
+          title: Text(text.patientProfile),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -744,6 +747,7 @@ void _showPatientProfile(
             child: Text(text.close),
           ),
         ],
+      ),
       );
     },
   );

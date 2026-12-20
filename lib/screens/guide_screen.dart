@@ -378,7 +378,7 @@ class _ChatBubble extends StatelessWidget {
                     : scheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: SelectableText(message.text),
+              child: Text(message.text),
             ),
             const SizedBox(height: 2),
             Text(

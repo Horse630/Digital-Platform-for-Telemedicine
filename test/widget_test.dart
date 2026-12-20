@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -214,6 +215,28 @@ void main() {
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('text on pages is selectable by mouse drag', (tester) async {
+    await _pumpSurface(tester, const Size(1200, 800));
+    await _signIn(tester);
+
+    expect(find.byType(SelectionArea), findsWidgets);
+
+    final greeting = find.text('Welcome back, Demo Doctor');
+    expect(greeting, findsOneWidget);
+    final rect = tester.getRect(greeting);
+    final gesture = await tester.startGesture(
+      Offset(rect.left + 2, rect.center.dy),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pump();
+    await gesture.moveTo(Offset(rect.right - 2, rect.center.dy));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }
 

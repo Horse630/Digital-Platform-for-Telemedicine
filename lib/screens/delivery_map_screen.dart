@@ -125,7 +125,8 @@ class _DeliveryMapScreenState extends State<DeliveryMapScreen> {
                 borderRadius: BorderRadius.circular(12),
                 child: ColoredBox(
                   color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: FlutterMap(
+                  child: SelectionContainer.disabled(
+                    child: FlutterMap(
               options: MapOptions(
                 initialCenter: DeliveryMapScreen.headquarters,
                 initialZoom: 15,
@@ -190,6 +191,7 @@ class _DeliveryMapScreenState extends State<DeliveryMapScreen> {
                 ),
               ],
             ),
+                  ),
                 ),
               ),
             ),

@@ -1013,10 +1013,11 @@ void _showPersonProfile(
       final text = dialogContext.l10n;
       final description = person.description.trim();
       final canMessage = person.id != userId;
-      return AlertDialog(
-        title: Text(
-          person.role == 'doctor' ? text.doctorProfile : text.patientProfile,
-        ),
+      return SelectionArea(
+        child: AlertDialog(
+          title: Text(
+            person.role == 'doctor' ? text.doctorProfile : text.patientProfile,
+          ),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1087,6 +1088,7 @@ void _showPersonProfile(
             child: Text(text.close),
           ),
         ],
+      ),
       );
     },
   );

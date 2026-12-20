@@ -48,7 +48,7 @@ class AppPageTransitionsBuilder extends PageTransitionsBuilder {
           begin: AppMotion.enterOffset,
           end: Offset.zero,
         ).animate(curved),
-        child: child,
+        child: SelectionArea(child: child),
       ),
     );
   }
