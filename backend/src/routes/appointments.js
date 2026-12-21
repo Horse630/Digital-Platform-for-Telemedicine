@@ -168,16 +168,16 @@ router.post('/:id/book', requireUser, async (req, res) => {
   }
   await booked.populate('doctor', doctorFields);
   await booked.populate('patient', patientFields);
-  await Payment.create({
+  const payment = await Payment.create({
     patient: req.user._id,
     appointment: booked._id,
-    amount: 0,
+    amount: 200,
     currency: 'HKD',
     purpose: 'consultation',
     status: 'pending',
-    provider: 'demo',
+    provider: 'paypal_sandbox',
   });
-  res.json(toAppointmentJson(booked));
+  res.json({ ...toAppointmentJson(booked), paymentId: payment._id.toString() });
 });
 
 router.post('/:id/complete', requireUser, async (req, res) => {
@@ -238,43 +238,49 @@ router.post('/:id/rate', requireUser, async (req, res) => {
   res.json(toAppointmentJson(appointment));
 });
 
-router.post('/:id/cancel', requireUser, async (req, res) => {
-  const appointment = await Appointment.findById(req.params.id);
-  if (!appointment) {
-    res.status(404).json({ message: 'Appointment not found.' });
-    return;
+router.post('/:id/cancel', requireUser, async (req, res, next) => {
+  try {
+    const appointment = await Appointment.findById(req.params.id);
+    if (!appointment) {
+      res.status(404).json({ message: 'Appointment not found.' });
+      return;
+    }
+
+    const isDoctor = req.user.role === 'doctor' && appointment.doctor.equals(req.user._id);
+    const isPatient =
+      req.user.role === 'patient' &&
+      appointment.patient &&
+      appointment.patient.equals(req.user._id);
+    const oneDay = 24 * 60 * 60 * 1000;
+    const freeCancellation =
+      isPatient &&
+      appointment.status === 'scheduled' &&
+      appointment.scheduledAt.getTime() - Date.now() >= oneDay;
+
+    if (isPatient && appointment.status === 'scheduled') {
+      await Appointment.findByIdAndUpdate(appointment._id, {
+        $set: { status: 'available' },
+        $unset: { patient: '', reason: '' },
+      });
+    } else if (isDoctor && (appointment.status === 'available' || appointment.status === 'scheduled')) {
+      appointment.status = 'cancelled';
+      await appointment.save();
+    } else {
+      res.status(403).json({ message: 'You cannot change this appointment.' });
+      return;
+    }
+
+    const fresh = await Appointment.findById(appointment._id)
+      .populate('doctor', doctorFields)
+      .populate('patient', patientFields);
+    if (!fresh) {
+      res.status(404).json({ message: 'Appointment not found.' });
+      return;
+    }
+    res.json({ ...toAppointmentJson(fresh), freeCancellation });
+  } catch (error) {
+    next(error);
   }
-
-  const isDoctor = req.user.role === 'doctor' && appointment.doctor.equals(req.user._id);
-  const isPatient =
-    req.user.role === 'patient' &&
-    appointment.patient &&
-    appointment.patient.equals(req.user._id);
-  const oneDay = 24 * 60 * 60 * 1000;
-  const freeCancellation =
-    isPatient &&
-    appointment.status === 'scheduled' &&
-    appointment.scheduledAt.getTime() - Date.now() >= oneDay;
-
-  if (isPatient && appointment.status === 'scheduled') {
-    await Appointment.findByIdAndUpdate(appointment._id, {
-      $set: { status: 'available' },
-      $unset: { patient: '', reason: '' },
-    });
-    appointment.status = 'available';
-    appointment.patient = undefined;
-    appointment.reason = undefined;
-  } else if (isDoctor && (appointment.status === 'available' || appointment.status === 'scheduled')) {
-    appointment.status = 'cancelled';
-    await appointment.save();
-  } else {
-    res.status(403).json({ message: 'You cannot change this appointment.' });
-    return;
-  }
-
-  await appointment.populate('doctor', doctorFields);
-  await appointment.populate('patient', patientFields);
-  res.json({ ...toAppointmentJson(appointment), freeCancellation });
 });
 
 router.delete('/:id', requireUser, async (req, res) => {

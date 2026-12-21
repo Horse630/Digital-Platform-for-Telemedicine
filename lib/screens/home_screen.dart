@@ -13,6 +13,7 @@ import 'delivery_map_screen.dart';
 import 'discussions_screen.dart';
 import 'guide_screen.dart';
 import 'health_screen.dart';
+import 'payment_screen.dart';
 import 'sick_leave_screen.dart';
 
 /// Home dashboard.
@@ -144,6 +145,17 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       return;
     }
+    if (module.opensPayment) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => PaymentScreen(
+            authService: widget.authService,
+            user: widget.user,
+          ),
+        ),
+      );
+      return;
+    }
     if (module.opensHealth) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -201,6 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.payments_outlined,
         title: l10n.payment,
         subtitle: l10n.paymentSubtitle,
+        opensPayment: true,
       ),
       _Module(
         icon: Icons.local_shipping_outlined,
@@ -442,6 +455,7 @@ class _Module {
     this.opensDelivery = false,
     this.opensGuide = false,
     this.opensHealth = false,
+    this.opensPayment = false,
   });
 
   final IconData icon;
@@ -453,6 +467,7 @@ class _Module {
   final bool opensDelivery;
   final bool opensGuide;
   final bool opensHealth;
+  final bool opensPayment;
 }
 
 class _SectionHeader extends StatelessWidget {

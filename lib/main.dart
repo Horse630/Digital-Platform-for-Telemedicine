@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'language/app_localizations.dart';
 import 'language/language_settings.dart';
 import 'screens/login_screen.dart';
+import 'screens/main_shell.dart';
 import 'screens/startup_screen.dart';
+import 'services/app_return.dart';
 import 'services/auth_service.dart';
+import 'services/session_store.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_settings.dart';
 
@@ -12,13 +15,18 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final themeSettings = await _loadTheme();
   final languageSettings = await _loadLanguage();
+  final session = await SessionStore.load();
+  final paymentReturn = paymentReturnStatus();
   runApp(
     StartupHost(
       themeSettings: themeSettings,
       languageSettings: languageSettings,
+      play: paymentReturn == null,
       next: TelemedicineApp(
         themeSettings: themeSettings,
         languageSettings: languageSettings,
+        initialUser: session,
+        paymentReturn: paymentReturn,
       ),
     ),
   );
@@ -46,11 +54,15 @@ class TelemedicineApp extends StatefulWidget {
     this.authService = const AuthService(),
     this.themeSettings,
     this.languageSettings,
+    this.initialUser,
+    this.paymentReturn,
   });
 
   final AuthService authService;
   final ThemeSettings? themeSettings;
   final LanguageSettings? languageSettings;
+  final SignedInUser? initialUser;
+  final String? paymentReturn;
 
   @override
   State<TelemedicineApp> createState() => _TelemedicineAppState();
@@ -110,7 +122,13 @@ class _TelemedicineAppState extends State<TelemedicineApp> {
               child: child ?? const SizedBox.shrink(),
             );
           },
-          home: LoginScreen(authService: widget.authService),
+          home: widget.initialUser == null
+              ? LoginScreen(authService: widget.authService)
+              : MainShell(
+                  user: widget.initialUser!,
+                  authService: widget.authService,
+                  paymentReturn: widget.paymentReturn,
+                ),
         ),
       ),
     );

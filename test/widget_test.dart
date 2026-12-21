@@ -164,17 +164,8 @@ void main() {
     await tester.tap(payment);
     await tester.pumpAndSettle();
 
-    expect(
-      find.text(
-        'This service is not available yet.',
-      ),
-      findsOneWidget,
-    );
-
-    await tester.tap(find.text('Close'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Close'), findsNothing);
+    expect(find.text('No payment yet.'), findsOneWidget);
+    expect(find.text('This is PayPal Sandbox. Sign in with the sandbox personal account. No real money is taken.'), findsOneWidget);
   });
 
   testWidgets('easy mode keeps four home actions and drops the meetings tab', (
@@ -263,6 +254,9 @@ AuthService _testAuth() {
           (request.url.path == '/api/messages' ||
               request.url.path == '/api/discussions')) {
         return http.Response('[]', 200);
+      }
+      if (request.method == 'GET' && request.url.path == '/api/payments') {
+        return http.Response(jsonEncode({'payments': []}), 200);
       }
       if (request.method == 'GET' && request.url.path == '/api/meetings') {
         return http.Response(

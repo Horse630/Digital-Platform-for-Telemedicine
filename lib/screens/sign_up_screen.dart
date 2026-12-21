@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../language/ui_text.dart';
 import '../services/auth_service.dart';
+import '../services/session_store.dart';
 import 'welcome_screen.dart';
 
 /// Creates a patient or doctor account with the same fields.
@@ -67,6 +68,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         password: _password.text,
         role: _role,
       );
+      SessionStore.save(user);
       if (!mounted) {
         return;
       }

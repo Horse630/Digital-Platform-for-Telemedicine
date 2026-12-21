@@ -14,11 +14,13 @@ class StartupHost extends StatefulWidget {
     required this.themeSettings,
     required this.languageSettings,
     required this.next,
+    this.play = true,
   });
 
   final ThemeSettings themeSettings;
   final LanguageSettings languageSettings;
   final Widget next;
+  final bool play;
 
   static const duration = Duration(milliseconds: 2200);
 
@@ -35,6 +37,10 @@ class _StartupHostState extends State<StartupHost>
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this, duration: StartupHost.duration);
+    if (!widget.play) {
+      _finished = true;
+      return;
+    }
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed && mounted && !_finished) {
         setState(() => _finished = true);

@@ -41,14 +41,16 @@ class AppPageTransitionsBuilder extends PageTransitionsBuilder {
       curve: AppMotion.curve,
       reverseCurve: AppMotion.reverseCurve,
     );
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: AppMotion.enterOffset,
-          end: Offset.zero,
-        ).animate(curved),
-        child: SelectionArea(child: child),
+    return SelectionArea(
+      child: FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: AppMotion.enterOffset,
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
       ),
     );
   }

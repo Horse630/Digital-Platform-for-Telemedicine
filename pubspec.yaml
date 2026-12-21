@@ -44,6 +44,7 @@ dependencies:
   latlong2: ^0.9.1
   flutter_map_vector_tiles: ^2.11.0
   flutter_webrtc: ^1.6.3
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

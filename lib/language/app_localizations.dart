@@ -1627,8 +1627,104 @@ abstract class AppLocalizations {
   /// No description provided for @confirmVisitBody.
   ///
   /// In en, this message translates to:
-  /// **'The visit is saved only after you confirm. The demo fee is HKD 0. PayPal is not called.'**
+  /// **'The visit is saved only after you confirm. The sandbox fee is HKD 200. You can pay it with PayPal Sandbox.'**
   String get confirmVisitBody;
+
+  /// No description provided for @payWithPaypal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with PayPal'**
+  String get payWithPaypal;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get paymentPending;
+
+  /// No description provided for @paymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentPaid;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get paymentFailed;
+
+  /// No description provided for @noPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment yet.'**
+  String get noPayments;
+
+  /// No description provided for @paypalSandboxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is PayPal Sandbox. Sign in with the sandbox personal account. No real money is taken.'**
+  String get paypalSandboxHint;
+
+  /// No description provided for @refreshPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refreshPayments;
+
+  /// No description provided for @paymentReturnedPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received.'**
+  String get paymentReturnedPaid;
+
+  /// No description provided for @paymentReturnedCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was cancelled. The fee is still pending.'**
+  String get paymentReturnedCancelled;
+
+  /// No description provided for @paymentReturnedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. You can try again.'**
+  String get paymentReturnedFailed;
+
+  /// No description provided for @msgPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment request failed.'**
+  String get msgPaymentFailed;
+
+  /// No description provided for @msgOnlyPatientPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a patient can pay a fee.'**
+  String get msgOnlyPatientPays;
+
+  /// No description provided for @msgPaymentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'That payment was not found.'**
+  String get msgPaymentMissing;
+
+  /// No description provided for @msgAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'That fee is already paid.'**
+  String get msgAlreadyPaid;
+
+  /// No description provided for @msgPaypalMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal is not configured.'**
+  String get msgPaypalMissing;
+
+  /// No description provided for @msgPaypalStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal could not start the payment.'**
+  String get msgPaypalStartFailed;
 
   /// No description provided for @confirmAndBook.
   ///

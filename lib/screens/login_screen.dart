@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../language/language_settings.dart';
 import '../language/ui_text.dart';
 import '../services/auth_service.dart';
+import '../services/session_store.dart';
 import 'sign_up_screen.dart';
 import 'welcome_screen.dart';
 
@@ -65,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _username.text,
         _password.text,
       );
+      SessionStore.save(user);
       if (!mounted) {
         return;
       }

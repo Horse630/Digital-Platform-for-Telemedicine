@@ -28,6 +28,7 @@ app.use('/api/deliveries', require('./routes/deliveries'));
 app.use('/api/health-readings', require('./routes/healthReadings'));
 app.use('/api/chatbot', require('./routes/chatbot'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/payments', require('./routes/payments'));
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });

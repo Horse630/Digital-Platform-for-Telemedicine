@@ -6,6 +6,7 @@ import '../services/action_notices.dart';
 import '../services/appointment_api.dart';
 import '../widgets/account_avatar.dart';
 import 'chat_thread_screen.dart';
+import 'payment_screen.dart';
 import '../services/appointment_filter.dart';
 import '../services/auth_service.dart';
 import '../services/doctor_types.dart';
@@ -84,7 +85,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
   Future<void> _run(Future<void> action) async {
     try {
       await action;
-      await _load();
+      await _load(showSpinner: false);
     } on AppointmentException catch (error) {
       if (!mounted) {
         return;
@@ -223,6 +224,20 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     }
     try {
       await _api.book(appointment.id, reason);
+      if (!mounted) {
+        return false;
+      }
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => PaymentScreen(
+            authService: widget.authService,
+            user: widget.user,
+          ),
+        ),
+      );
+      if (!mounted) {
+        return false;
+      }
       if (ThemeScope.of(context).actionNotices) {
         await ActionNotices.add(
           '${appointment.doctorName} · ${appointment.scheduledAt.toLocal()}',
@@ -915,19 +930,41 @@ class _CalendarScheduleState extends State<_CalendarSchedule> {
   @override
   void initState() {
     super.initState();
-    final first = _earliestDay(widget.appointments);
-    _selected = first;
-    _month = DateTime(first.year, first.month);
+    _selected = preferredCalendarDay(widget.appointments);
+    _month = DateTime(_selected.year, _selected.month);
+  }
+
+  @override
+  void didUpdateWidget(covariant _CalendarSchedule oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final previousIds = {for (final item in oldWidget.appointments) item.id};
+    final added = [
+      for (final item in widget.appointments)
+        if (!previousIds.contains(item.id)) item,
+    ]..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
+    if (added.isEmpty) {
+      return;
+    }
+    final day = calendarDay(added.first.scheduledAt);
+    _selected = day;
+    _month = DateTime(day.year, day.month);
+  }
+
+  void _showMonth(DateTime month) {
+    setState(() {
+      _month = DateTime(month.year, month.month);
+      _selected = preferredCalendarDayInMonth(widget.appointments, _month);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final marked = {
-      for (final item in widget.appointments) _calendarDay(item.scheduledAt),
+      for (final item in widget.appointments) calendarDay(item.scheduledAt),
     };
     final onDay = [
       for (final item in widget.appointments)
-        if (_calendarDay(item.scheduledAt) == _selected) item,
+        if (calendarDay(item.scheduledAt) == _selected) item,
     ]..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
     final scheme = Theme.of(context).colorScheme;
     final localizations = MaterialLocalizations.of(context);
@@ -942,11 +979,7 @@ class _CalendarScheduleState extends State<_CalendarSchedule> {
           children: [
             IconButton(
               tooltip: l10n.previousMonth,
-              onPressed: () {
-                setState(() {
-                  _month = DateTime(_month.year, _month.month - 1);
-                });
-              },
+              onPressed: () => _showMonth(DateTime(_month.year, _month.month - 1)),
               icon: const Icon(Icons.chevron_left),
             ),
             Expanded(
@@ -958,11 +991,7 @@ class _CalendarScheduleState extends State<_CalendarSchedule> {
             ),
             IconButton(
               tooltip: l10n.nextMonth,
-              onPressed: () {
-                setState(() {
-                  _month = DateTime(_month.year, _month.month + 1);
-                });
-              },
+              onPressed: () => _showMonth(DateTime(_month.year, _month.month + 1)),
               icon: const Icon(Icons.chevron_right),
             ),
           ],
@@ -1089,17 +1118,6 @@ class _MonthDays extends StatelessWidget {
       },
     );
   }
-}
-
-DateTime _calendarDay(DateTime value) {
-  final local = value.toLocal();
-  return DateTime(local.year, local.month, local.day);
-}
-
-DateTime _earliestDay(List<AppointmentRecord> appointments) {
-  final sorted = [...appointments]
-    ..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
-  return _calendarDay(sorted.first.scheduledAt);
 }
 
 class _ContactRow extends StatelessWidget {

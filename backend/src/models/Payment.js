@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const STATUSES = ['pending', 'paid', 'failed'];
 const PURPOSES = ['consultation', 'delivery'];
 
-// A local record of a fee. PayPal is not called by this model.
+// A consultation fee. A new booking stays pending until PayPal Sandbox captures it.
 const paymentSchema = new mongoose.Schema(
   {
     seedKey: { type: String, unique: true, sparse: true },
@@ -22,6 +22,9 @@ const paymentSchema = new mongoose.Schema(
     purpose: { type: String, required: true, enum: PURPOSES },
     status: { type: String, required: true, enum: STATUSES },
     provider: { type: String, required: true, default: 'paypal_sandbox' },
+    paypalOrderId: { type: String, trim: true, default: '' },
+    // Website that should open again after PayPal finishes or cancels.
+    appReturnUrl: { type: String, trim: true, default: '' },
   },
   { collection: 'payments', timestamps: true },
 );

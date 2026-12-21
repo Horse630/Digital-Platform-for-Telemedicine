@@ -807,7 +807,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmVisitBody =>
-      'The visit is saved only after you confirm. The demo fee is HKD 0. PayPal is not called.';
+      'The visit is saved only after you confirm. The sandbox fee is HKD 200. You can pay it with PayPal Sandbox.';
+
+  @override
+  String get payWithPaypal => 'Pay with PayPal';
+
+  @override
+  String get paymentPending => 'Pending';
+
+  @override
+  String get paymentPaid => 'Paid';
+
+  @override
+  String get paymentFailed => 'Failed';
+
+  @override
+  String get noPayments => 'No payment yet.';
+
+  @override
+  String get paypalSandboxHint =>
+      'This is PayPal Sandbox. Sign in with the sandbox personal account. No real money is taken.';
+
+  @override
+  String get refreshPayments => 'Refresh';
+
+  @override
+  String get paymentReturnedPaid => 'Payment received.';
+
+  @override
+  String get paymentReturnedCancelled =>
+      'Payment was cancelled. The fee is still pending.';
+
+  @override
+  String get paymentReturnedFailed => 'Payment failed. You can try again.';
+
+  @override
+  String get msgPaymentFailed => 'The payment request failed.';
+
+  @override
+  String get msgOnlyPatientPays => 'Only a patient can pay a fee.';
+
+  @override
+  String get msgPaymentMissing => 'That payment was not found.';
+
+  @override
+  String get msgAlreadyPaid => 'That fee is already paid.';
+
+  @override
+  String get msgPaypalMissing => 'PayPal is not configured.';
+
+  @override
+  String get msgPaypalStartFailed => 'PayPal could not start the payment.';
 
   @override
   String get confirmAndBook => 'Confirm booking';

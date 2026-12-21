@@ -46,6 +46,59 @@ bool _matches(AppointmentRecord item, String name, String? type) {
   return true;
 }
 
+/// Local calendar day for [value], with the time stripped.
+DateTime calendarDay(DateTime value) {
+  final local = value.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}
+
+/// Day the appointments calendar should open on.
+///
+/// Prefers today when that day has a row, otherwise the next day that still
+/// has a row, otherwise today. Past rows stay on the calendar, but they do
+/// not hide a visit that can still be cancelled.
+DateTime preferredCalendarDay(
+  List<AppointmentRecord> appointments, {
+  DateTime? now,
+}) {
+  final today = calendarDay(now ?? DateTime.now());
+  final days = {
+    for (final item in appointments) calendarDay(item.scheduledAt),
+  }.toList()
+    ..sort();
+  if (days.contains(today)) {
+    return today;
+  }
+  for (final day in days) {
+    if (day.isAfter(today)) {
+      return day;
+    }
+  }
+  return today;
+}
+
+/// Day to select after the calendar moves to [month].
+DateTime preferredCalendarDayInMonth(
+  List<AppointmentRecord> appointments,
+  DateTime month, {
+  DateTime? now,
+}) {
+  final today = calendarDay(now ?? DateTime.now());
+  if (today.year == month.year && today.month == month.month) {
+    return today;
+  }
+  final inMonth = [
+    for (final item in appointments)
+      if (calendarDay(item.scheduledAt).year == month.year &&
+          calendarDay(item.scheduledAt).month == month.month)
+        calendarDay(item.scheduledAt),
+  ]..sort();
+  if (inMonth.isNotEmpty) {
+    return inMonth.first;
+  }
+  return DateTime(month.year, month.month);
+}
+
 /// The soonest future row with status `scheduled`. Open slots are not a booking.
 AppointmentRecord? nextScheduledAppointment(
   List<AppointmentRecord> appointments, {

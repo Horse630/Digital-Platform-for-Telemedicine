@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../language/ui_text.dart';
 import '../navigation/app_destination.dart';
 import '../services/auth_service.dart';
+import '../services/session_store.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_settings.dart';
 import 'appointments_screen.dart';
@@ -10,6 +11,7 @@ import 'consultation_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
 import 'messages_screen.dart';
+import 'payment_screen.dart';
 import 'profile_screen.dart';
 
 /// Signed-in frame: app bar, one page, and the tab control.
@@ -18,10 +20,16 @@ import 'profile_screen.dart';
 /// wide use a side rail, so the same pages work on a handset and on a
 /// desktop browser.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, required this.user, required this.authService});
+  const MainShell({
+    super.key,
+    required this.user,
+    required this.authService,
+    this.paymentReturn,
+  });
 
   final SignedInUser user;
   final AuthService authService;
+  final String? paymentReturn;
 
   static const railBreakpoint = 840.0;
 
@@ -38,6 +46,32 @@ class _MainShellState extends State<MainShell> {
   void initState() {
     super.initState();
     _user = widget.user;
+    SessionStore.save(_user);
+    final paymentReturn = widget.paymentReturn;
+    if (paymentReturn != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openPaymentReturn(paymentReturn));
+    }
+  }
+
+  Future<void> _openPaymentReturn(String status) async {
+    if (!mounted) {
+      return;
+    }
+    final l10n = context.l10n;
+    final message = switch (status) {
+      'paid' => l10n.paymentReturnedPaid,
+      'cancelled' => l10n.paymentReturnedCancelled,
+      _ => l10n.paymentReturnedFailed,
+    };
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PaymentScreen(
+          authService: widget.authService,
+          user: _user,
+        ),
+      ),
+    );
   }
 
   @override
@@ -71,7 +105,11 @@ class _MainShellState extends State<MainShell> {
     setState(() => _index = destination.index);
   }
 
-  void _logout() {
+  Future<void> _logout() async {
+    await SessionStore.clear();
+    if (!mounted) {
+      return;
+    }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => LoginScreen(authService: widget.authService),
@@ -80,6 +118,7 @@ class _MainShellState extends State<MainShell> {
   }
 
   void _applyUser(SignedInUser user) {
+    SessionStore.save(user);
     setState(() => _user = user);
   }
 

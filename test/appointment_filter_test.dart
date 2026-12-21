@@ -86,6 +86,51 @@ void main() {
 
     expect(next?.id, 'soon');
   });
+
+  test('the calendar opens on the next upcoming day instead of a past visit', () {
+    final day = preferredCalendarDay(
+      [
+        _slot(
+          id: 'past',
+          name: 'Chan',
+          types: const ['General Practice'],
+          at: DateTime(2026, 11, 11, 10),
+        ),
+        _slot(
+          id: 'soon',
+          name: 'Lee',
+          types: const ['General Practice'],
+          at: DateTime(2026, 12, 22, 11),
+        ),
+      ],
+      now: DateTime(2026, 12, 21, 23),
+    );
+
+    expect(day, DateTime(2026, 12, 22));
+  });
+
+  test('moving the calendar to another month selects a day in that month', () {
+    final day = preferredCalendarDayInMonth(
+      [
+        _slot(
+          id: 'october',
+          name: 'Chan',
+          types: const ['General Practice'],
+          at: DateTime(2026, 10, 27, 10),
+        ),
+        _slot(
+          id: 'december',
+          name: 'Lee',
+          types: const ['General Practice'],
+          at: DateTime(2026, 12, 22, 11),
+        ),
+      ],
+      DateTime(2026, 12),
+      now: DateTime(2026, 12, 21, 23),
+    );
+
+    expect(day, DateTime(2026, 12, 21));
+  });
 }
 
 AppointmentRecord _slot({

@@ -784,7 +784,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get confirmVisitTitle => '確認這次診症';
 
   @override
-  String get confirmVisitBody => '按下確認後才會儲存預約。示範費用是港幣 0 元，不會呼叫 PayPal。';
+  String get confirmVisitBody => '按下確認後才會儲存預約。沙盒費用是港幣 200 元，可用 PayPal 沙盒付款。';
+
+  @override
+  String get payWithPaypal => '用 PayPal 付款';
+
+  @override
+  String get paymentPending => '待付款';
+
+  @override
+  String get paymentPaid => '已付款';
+
+  @override
+  String get paymentFailed => '付款失敗';
+
+  @override
+  String get noPayments => '還沒有付款紀錄。';
+
+  @override
+  String get paypalSandboxHint => '這是 PayPal 沙盒。請用沙盒的個人帳號登入。不會收取真錢。';
+
+  @override
+  String get refreshPayments => '重新整理';
+
+  @override
+  String get paymentReturnedPaid => '已收到付款。';
+
+  @override
+  String get paymentReturnedCancelled => '付款已取消。費用仍待付款。';
+
+  @override
+  String get paymentReturnedFailed => '付款失敗，可以再試一次。';
+
+  @override
+  String get msgPaymentFailed => '付款請求失敗。';
+
+  @override
+  String get msgOnlyPatientPays => '只有病人可以付款。';
+
+  @override
+  String get msgPaymentMissing => '找不到這筆付款。';
+
+  @override
+  String get msgAlreadyPaid => '這筆費用已經付了。';
+
+  @override
+  String get msgPaypalMissing => 'PayPal 尚未設定。';
+
+  @override
+  String get msgPaypalStartFailed => 'PayPal 未能開始這筆付款。';
 
   @override
   String get confirmAndBook => '確認預約';
@@ -2075,7 +2123,55 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get confirmVisitTitle => '确认这次诊症';
 
   @override
-  String get confirmVisitBody => '按下确认后才会储存预约。示范费用是港币 0 元，不会调用 PayPal。';
+  String get confirmVisitBody => '按下确认后才会储存预约。沙盒费用是港币 200 元，可用 PayPal 沙盒付款。';
+
+  @override
+  String get payWithPaypal => '用 PayPal 付款';
+
+  @override
+  String get paymentPending => '待付款';
+
+  @override
+  String get paymentPaid => '已付款';
+
+  @override
+  String get paymentFailed => '付款失败';
+
+  @override
+  String get noPayments => '还没有付款记录。';
+
+  @override
+  String get paypalSandboxHint => '这是 PayPal 沙盒。请用沙盒的个人账号登录。不会收取真钱。';
+
+  @override
+  String get refreshPayments => '刷新';
+
+  @override
+  String get paymentReturnedPaid => '已收到付款。';
+
+  @override
+  String get paymentReturnedCancelled => '付款已取消。费用仍待付款。';
+
+  @override
+  String get paymentReturnedFailed => '付款失败，可以再试一次。';
+
+  @override
+  String get msgPaymentFailed => '付款请求失败。';
+
+  @override
+  String get msgOnlyPatientPays => '只有患者可以付款。';
+
+  @override
+  String get msgPaymentMissing => '找不到这笔付款。';
+
+  @override
+  String get msgAlreadyPaid => '这笔费用已经付了。';
+
+  @override
+  String get msgPaypalMissing => 'PayPal 尚未设置。';
+
+  @override
+  String get msgPaypalStartFailed => 'PayPal 未能开始这笔付款。';
 
   @override
   String get confirmAndBook => '确认预约';
@@ -3366,7 +3462,55 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get confirmVisitTitle => '確認這次診症';
 
   @override
-  String get confirmVisitBody => '按下確認後才會儲存預約。示範費用是港幣 0 元，不會呼叫 PayPal。';
+  String get confirmVisitBody => '按下確認後才會儲存預約。沙盒費用是港幣 200 元，可用 PayPal 沙盒付款。';
+
+  @override
+  String get payWithPaypal => '用 PayPal 付款';
+
+  @override
+  String get paymentPending => '待付款';
+
+  @override
+  String get paymentPaid => '已付款';
+
+  @override
+  String get paymentFailed => '付款失敗';
+
+  @override
+  String get noPayments => '還沒有付款紀錄。';
+
+  @override
+  String get paypalSandboxHint => '這是 PayPal 沙盒。請用沙盒的個人帳號登入。不會收取真錢。';
+
+  @override
+  String get refreshPayments => '重新整理';
+
+  @override
+  String get paymentReturnedPaid => '已收到付款。';
+
+  @override
+  String get paymentReturnedCancelled => '付款已取消。費用仍待付款。';
+
+  @override
+  String get paymentReturnedFailed => '付款失敗，可以再試一次。';
+
+  @override
+  String get msgPaymentFailed => '付款請求失敗。';
+
+  @override
+  String get msgOnlyPatientPays => '只有病人可以付款。';
+
+  @override
+  String get msgPaymentMissing => '找不到這筆付款。';
+
+  @override
+  String get msgAlreadyPaid => '這筆費用已經付了。';
+
+  @override
+  String get msgPaypalMissing => 'PayPal 尚未設定。';
+
+  @override
+  String get msgPaypalStartFailed => 'PayPal 未能開始這筆付款。';
 
   @override
   String get confirmAndBook => '確認預約';

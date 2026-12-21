@@ -178,6 +178,18 @@ String localizeMessage(AppLocalizations l10n, String message) {
       return l10n.msgCannotOpenMeeting;
     case 'The meeting request failed.':
       return l10n.msgMeetingFailed;
+    case 'The payment request failed.':
+      return l10n.msgPaymentFailed;
+    case 'Only a patient can pay a fee.':
+      return l10n.msgOnlyPatientPays;
+    case 'That payment was not found.':
+      return l10n.msgPaymentMissing;
+    case 'That fee is already paid.':
+      return l10n.msgAlreadyPaid;
+    case 'PayPal is not configured.':
+      return l10n.msgPaypalMissing;
+    case 'PayPal could not start the payment.':
+      return l10n.msgPaypalStartFailed;
     case 'The doctor has not let you in yet.':
       return l10n.msgNotLetIn;
     case 'This meeting has ended.':
